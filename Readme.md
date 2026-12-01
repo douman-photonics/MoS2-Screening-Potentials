@@ -41,11 +41,7 @@ The Rytova–Keldysh model accounts for the nonlocal dielectric response of atom
 The interaction potential is expressed as
 
 $$
-V_{RK}(r)=
--\frac{\pi C}{2r_0}
-\left[
-H_0\left(\frac{\kappa r}{r_0}\right)
--
+V_{RK}(r)= -\frac{\pi C}{2r_0} \left[ H_0\left(\frac{\kappa r}{r_0}\right) -
 Y_0\left(\frac{\kappa r}{r_0}\right)
 \right]
 $$
@@ -78,11 +74,7 @@ where $q_{TF}$ represents the Thomas–Fermi screening wavevector.
 The corresponding real-space potential is
 
 $$
-V_{TF}(r)=
--\frac{C}{\kappa}
-\left[
-\frac{1}{r}
--
+V_{TF}(r)= -\frac{C}{\kappa} \left[ \frac{1}{r} -
 \frac{\pi q_{TF}}{2}
 \left(
 H_0(q_{TF}r)-Y_0(q_{TF}r)
