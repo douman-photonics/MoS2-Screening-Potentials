@@ -155,8 +155,7 @@ Several numerical consistency tests are included.
 The Rytova–Keldysh potential should approach the Coulomb potential at sufficiently large separations:
 
 $$
-\lim_{r\rightarrow\infty}V_{RK}(r)
-=
+\lim_{r\rightarrow\infty}V_{RK}(r) =
 -\frac{C}{\kappa r}
 $$
 
@@ -183,12 +182,21 @@ Numerical and asymptotic values are compared at several short-range distances.
 When the screening wavevector approaches zero, the Thomas–Fermi interaction should recover the Coulomb limit:
 
 $$
-\lim_{q_{TF}\rightarrow 0}V_{TF}(r)
-=
+\lim_{q_{TF}\rightarrow 0}V_{TF}(r) =
 V_C(r)
 $$
 
 The implementation includes an explicit zero-screening branch and checks the numerical difference.
+## Simulation Results
+
+### Coulomb vs. Rytova–Keldysh Potential
+![Coulomb vs. Rytova–Keldysh](Results/02_Coulomb_vs_Keldysh.png)
+
+### Comparison of Three Screening Models
+![Three Screening Models](Results/06_Three_Model_Comparison.png)
+
+### Effect of Thomas–Fermi Screening Strength
+![Thomas–Fermi Screening](Results/07_TF_Screening_Sweep.png) 
 
 ## Visualization and Results
 
