@@ -196,7 +196,7 @@ The implementation includes an explicit zero-screening branch and checks the num
 ![Three Screening Models](Results/06_Three_Model_Comparison.png)
 
 ### Effect of Thomas–Fermi Screening Strength
-![Thomas–Fermi Screening](Results/07_TF_Screening_Sweep.png) 
+![Thomas–Fermi Screening](Results/07_Thomas_Fermi_Parameter_Sweep.png) 
 
 ## Visualization and Results
 
