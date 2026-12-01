@@ -268,10 +268,11 @@ This project is intended for academic and educational research. A license can be
 
 ## Author
 
-**Douman**
+**Douman**  
+PhD Student in Photonics  
+University of Tabriz
 
-Computational Photonics | Two-Dimensional Materials | Optical and Electronic Properties
+Research Interests: Photonic Crystals, Nonlinear Optics, Excitonic Physics, and Scientific Computing.
 
----
 
 *This repository is an ongoing computational study. Model assumptions, numerical parameters, and validation procedures are documented to distinguish mathematical consistency from material-specific predictions.*
