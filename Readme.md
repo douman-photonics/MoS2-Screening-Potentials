@@ -41,7 +41,11 @@ The Rytova–Keldysh model accounts for the nonlocal dielectric response of atom
 The interaction potential is expressed as
 
 $$
-V_{RK}(r)= -\frac{\pi C}{2r_0} \left[ H_0\left(\frac{\kappa r}{r_0}\right) -
+V_{\mathrm{RK}}(r)=
+-\frac{\pi C}{2r_0}
+\left[
+H_0\left(\frac{\kappa r}{r_0}\right)
+-
 Y_0\left(\frac{\kappa r}{r_0}\right)
 \right]
 $$
@@ -55,8 +59,8 @@ where:
 
 The model exhibits two characteristic regimes:
 
-- **Short-range regime:** approximately logarithmic dependence on electron–hole separation.
-- **Long-range regime:** recovery of the conventional Coulomb interaction.
+- **Short-range regime:** Approximately logarithmic dependence on electron–hole separation.
+- **Long-range regime:** Recovery of the conventional Coulomb interaction.
 
 ### 3. Two-Dimensional Thomas–Fermi Potential
 
@@ -65,26 +69,36 @@ The 2D Thomas–Fermi model describes additional screening associated with free 
 Its Fourier-space interaction is
 
 $$
-V_{TF}(q)=
--\frac{2\pi C}{\kappa(q+q_{TF})}
+V_{\mathrm{TF}}(q)=
+-\frac{2\pi C}{\kappa(q+q_{\mathrm{TF}})}
 $$
 
-where $q_{TF}$ represents the Thomas–Fermi screening wavevector.
+where $q_{\mathrm{TF}}$ represents the Thomas–Fermi screening wavevector.
 
 The corresponding real-space potential is
 
 $$
-V_{TF}(r)= -\frac{C}{\kappa} \left[ \frac{1}{r} -
-\frac{\pi q_{TF}}{2}
+V_{\mathrm{TF}}(r)=
+-\frac{C}{\kappa}
+\left[
+\frac{1}{r}
+-
+\frac{\pi q_{\mathrm{TF}}}{2}
 \left(
-H_0(q_{TF}r)-Y_0(q_{TF}r)
+H_0(q_{\mathrm{TF}}r)
+-
+Y_0(q_{\mathrm{TF}}r)
 \right)
 \right]
 $$
 
 This model describes free-carrier screening and is physically distinct from the intrinsic dielectric screening represented by the Rytova–Keldysh model.
 
-Here, $C=e^2/(4\pi\varepsilon_0)$.
+Here,
+
+$$
+C=\frac{e^2}{4\pi\varepsilon_0}.
+$$
 
 ## Numerical Parameters
 
@@ -93,15 +107,15 @@ The current simulation uses the following parameters:
 | Parameter | Value | Unit |
 |---|---:|---|
 | Material | Monolayer MoS₂ | — |
-| Effective dielectric constant ($\kappa$) | 2.45 | — |
-| Rytova–Keldysh screening length ($r_0$) | 4.50 | nm |
-| Thomas–Fermi wavevector ($q_{TF}$) | 0.30 | nm⁻¹ |
-| Coulomb constant ($C$) | 1.43996448 | eV·nm |
+| Effective dielectric constant ($$\kappa$$) | 2.45 | — |
+| Rytova–Keldysh screening length ($$r_0$$) | 4.50 | nm |
+| Thomas–Fermi wavevector ($$q_{\mathrm{TF}}$$) | 0.30 | nm⁻¹ |
+| Coulomb constant ($$C$$) | 1.43996448 | eV·nm |
 | Minimum separation | 0.02 | nm |
 | Maximum separation | 20.0 | nm |
 | Number of radial points | 500 | — |
 
-**Note:** The screening length and Thomas–Fermi wavevector are configurable model parameters. Their current values are simulation settings and should not be interpreted as universally established material constants for MoS₂. The $q_{TF}$ parameter sweep is used to investigate screening dependence.
+**Note:** The screening length and Thomas–Fermi wavevector are configurable model parameters. Their current values are simulation settings and should not be interpreted as universally established material constants for MoS₂. The $q_{\mathrm{TF}}$ parameter sweep is used to investigate screening dependence.
 
 ## Project Structure
 
@@ -155,7 +169,8 @@ Several numerical consistency tests are included.
 The Rytova–Keldysh potential should approach the Coulomb potential at sufficiently large separations:
 
 $$
-\lim_{r\rightarrow\infty}V_{RK}(r) =
+\lim_{r\rightarrow\infty}V_{\mathrm{RK}}(r)
+=
 -\frac{C}{\kappa r}
 $$
 
@@ -166,7 +181,7 @@ The relative difference between the two potentials is evaluated numerically.
 At short distances, the potential approaches the logarithmic asymptotic expression:
 
 $$
-V_{RK}(r)\simeq
+V_{\mathrm{RK}}(r)\simeq
 -\frac{C}{r_0}
 \left[
 \ln\left(\frac{2r_0}{\kappa r}\right)-\gamma
@@ -182,21 +197,32 @@ Numerical and asymptotic values are compared at several short-range distances.
 When the screening wavevector approaches zero, the Thomas–Fermi interaction should recover the Coulomb limit:
 
 $$
-\lim_{q_{TF}\rightarrow 0}V_{TF}(r) =
+\lim_{q_{\mathrm{TF}}\rightarrow 0}V_{\mathrm{TF}}(r)
+=
 V_C(r)
 $$
 
 The implementation includes an explicit zero-screening branch and checks the numerical difference.
+
 ## Simulation Results
 
 ### Coulomb vs. Rytova–Keldysh Potential
-![Coulomb vs. Rytova–Keldysh](Results/02_Coulomb_vs_Keldysh.png)
+
+<p align="center">
+  <img src="Results/02_Coulomb_vs_Keldysh.png" width="400">
+</p>
 
 ### Comparison of Three Screening Models
-![Three Screening Models](Results/06_Three_Model_Comparison.png)
+
+<p align="center">
+  <img src="Results/06_Three_Model_Comparison.png" width="400">
+</p>
 
 ### Effect of Thomas–Fermi Screening Strength
-![Thomas–Fermi Screening](Results/07_Thomas_Fermi_Parameter_Sweep.png) 
+
+<p align="center">
+  <img src="Results/07_Thomas_Fermi_Parameter_Sweep.png" width="400">
+</p>
 
 ## Visualization and Results
 
@@ -262,6 +288,18 @@ Potential extensions include:
 - Improved numerical stability at very small screening wavevectors.
 - Extension to additional 2D semiconductor materials.
 
+## References
+
+1. Rytova, N. S. (1967). The screened potential of a point charge in a thin film. *Moscow University Physics Bulletin*, 22, 30–37.
+
+2. Keldysh, L. V. (1979). Coulomb interaction in thin semiconductor and semimetal films. *JETP Letters*, 29, 658–661.
+
+3. Cudazzo, P., Tokatly, I. V., & Rubio, A. (2011). Dielectric screening in two-dimensional insulators: Implications for excitonic and impurity states in graphane. *Physical Review B*, 84, 085406. https://doi.org/10.1103/PhysRevB.84.085406
+
+4. Stern, F. (1967). Polarizability of a two-dimensional electron gas. *Physical Review Letters*, 18, 546–548. https://doi.org/10.1103/PhysRevLett.18.546
+
+5. Berkelbach, T. C., Hybertsen, M. S., & Reichman, D. R. (2013). Theory of neutral and charged excitons in monolayer transition metal dichalcogenides. *Physical Review B*, 88, 045318. https://doi.org/10.1103/PhysRevB.88.045318
+
 ## License
 
 This project is intended for academic and educational research. A license can be specified in the repository as the project develops.
@@ -273,6 +311,5 @@ PhD Student in Photonics
 University of Tabriz
 
 Research Interests: Photonic Crystals, Nonlinear Optics, Excitonic Physics, and Scientific Computing.
-
 
 *This repository is an ongoing computational study. Model assumptions, numerical parameters, and validation procedures are documented to distinguish mathematical consistency from material-specific predictions.*
