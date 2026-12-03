@@ -41,11 +41,7 @@ The Rytova–Keldysh model accounts for the nonlocal dielectric response of atom
 The interaction potential is expressed as
 
 $$
-V_{\mathrm{RK}}(r)=
--\frac{\pi C}{2r_0}
-\left[
-H_0\left(\frac{\kappa r}{r_0}\right)
--
+V_{\mathrm{RK}}(r)= -\frac{\pi C}{2r_0} \left[ H_0\left(\frac{\kappa r}{r_0}\right) -
 Y_0\left(\frac{\kappa r}{r_0}\right)
 \right]
 $$
@@ -78,15 +74,7 @@ where $q_{\mathrm{TF}}$ represents the Thomas–Fermi screening wavevector.
 The corresponding real-space potential is
 
 $$
-V_{\mathrm{TF}}(r)=
--\frac{C}{\kappa}
-\left[
-\frac{1}{r}
--
-\frac{\pi q_{\mathrm{TF}}}{2}
-\left(
-H_0(q_{\mathrm{TF}}r)
--
+V_{\mathrm{TF}}(r)= -\frac{C}{\kappa} \left[ \frac{1}{r} - \frac{\pi q_{\mathrm{TF}}}{2} \left( H_0(q_{\mathrm{TF}}r) -
 Y_0(q_{\mathrm{TF}}r)
 \right)
 \right]
@@ -169,8 +157,7 @@ Several numerical consistency tests are included.
 The Rytova–Keldysh potential should approach the Coulomb potential at sufficiently large separations:
 
 $$
-\lim_{r\rightarrow\infty}V_{\mathrm{RK}}(r)
-=
+\lim_{r\rightarrow\infty}V_{\mathrm{RK}}(r) =
 -\frac{C}{\kappa r}
 $$
 
@@ -197,8 +184,7 @@ Numerical and asymptotic values are compared at several short-range distances.
 When the screening wavevector approaches zero, the Thomas–Fermi interaction should recover the Coulomb limit:
 
 $$
-\lim_{q_{\mathrm{TF}}\rightarrow 0}V_{\mathrm{TF}}(r)
-=
+\lim_{q_{\mathrm{TF}}\rightarrow 0}V_{\mathrm{TF}}(r) =
 V_C(r)
 $$
 
